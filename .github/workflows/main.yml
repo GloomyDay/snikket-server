@@ -32,7 +32,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: gloomyday/snikket-server
+          images: ggloomyday/snikket-server
           flavor: |
             latest=false
           tags: |
