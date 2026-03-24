@@ -56,7 +56,7 @@ modules_enabled = {
 		"password_policy";
 
 	-- Nice to have
-		"uptime"; -- Report how long server has been running
+		-- "uptime"; -- Disabled: exposes server uptime to federated servers, not used by clients
 		"time"; -- Let others know the time here on this server
 		"ping"; -- Replies to XMPP pings with pongs
 		"register"; -- Allow users to register on this server using a client and change passwords
@@ -107,6 +107,9 @@ modules_enabled = {
 		"account_activity";
 		"migrate_lastlog2"; -- Automatically migrate data from mod_lastlog2 if necessary
 		"protect_last_admin";
+
+	-- Auth logging (for fail2ban integration)
+		"log_auth";
 
 	-- Spam/abuse management
 		"spam_reporting"; -- Allow users to report spam/abuse
@@ -173,7 +176,11 @@ allow_registration = true
 registration_invite_only = true
 
 password_policy = {
-	length = 10;
+	length = 12;           -- Увеличить до 12
+	lowercase = true;      -- Требовать строчные
+	uppercase = true;      -- Требовать заглавные
+	digits = true;         -- Требовать цифры
+	special = true;        -- Требовать спецсимволы
 }
 
 -- In the future we want to switch to SASL2 for better security,
